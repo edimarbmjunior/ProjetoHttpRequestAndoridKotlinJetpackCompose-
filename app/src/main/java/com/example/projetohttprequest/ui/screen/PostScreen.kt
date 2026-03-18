@@ -35,7 +35,7 @@ fun PostScreen(navController: NavHostController, viewModel: PostViewModel = view
                 .padding(10.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text("POSTS - Pode escolher um")
+            Text("POSTS - Para ler ele pode clicar nele")
             Spacer(modifier = Modifier.padding(16.dp))
             LazyColumn() {
                 items(viewModel.posts){ post ->
