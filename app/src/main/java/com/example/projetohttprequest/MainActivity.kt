@@ -11,7 +11,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
 import com.example.projetohttprequest.ui.screen.PostScreen
 import com.example.projetohttprequest.ui.theme.ProjetoHttpRequestTheme
 
@@ -21,23 +20,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PostScreen()
-        }
-    }
-}
-
-@Composable
-fun Nagationpost(){
-    val navController = rememberNavController()
-    NavHost(
-        navController = navController,
-        startDestination = "login"
-    ) {
-        composable ("login"){
-            LoginScreen(navController)
-        }
-        composable("gallery/{username}") { arguments ->
-            val name = arguments.arguments?.getString("username") ?: "Usuário";
-            GalleryScreen(name)
         }
     }
 }

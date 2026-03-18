@@ -15,10 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.projetohttprequest.ui.components.PostCard
+import com.example.projetohttprequest.ui.screen.PostScreen
 import com.example.projetohttprequest.viewmodel.PostViewModel
 
 @Composable
-fun PostScreen(viewModel: PostViewModel = viewModel() ) {
+fun PostScreen(viewModel: PostViewModel = viewModel()) {
     LaunchedEffect(Unit) {
         viewModel.loadPosts()
     }
