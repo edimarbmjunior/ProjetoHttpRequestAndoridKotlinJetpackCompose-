@@ -1,6 +1,8 @@
 package com.example.projetohttprequest.ui.screen
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,11 +16,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import com.example.projetohttprequest.ui.components.PostCard
 import com.example.projetohttprequest.viewmodel.PostViewModel
 
 @Composable
-fun PostScreen(viewModel: PostViewModel = viewModel()) {
+fun PostScreen(navController: NavHostController, viewModel: PostViewModel = viewModel()) {
     LaunchedEffect(Unit) {
         viewModel.loadPosts()
     }
@@ -32,11 +35,17 @@ fun PostScreen(viewModel: PostViewModel = viewModel()) {
                 .padding(10.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text("POSTS")
+            Text("POSTS - Pode escolher um")
             Spacer(modifier = Modifier.padding(16.dp))
             LazyColumn() {
                 items(viewModel.posts){ post ->
-                    PostCard(post)
+                    Box(
+                        modifier = Modifier.clickable{
+                            navController.navigate("post/${post.id}")
+                        }
+                    ){
+                        PostCard(post)
+                    }
                 }
             }
         }

@@ -11,7 +11,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.projetohttprequest.ui.screen.PostScreen
+import com.example.projetohttprequest.ui.screen.SingePostScreen
 import com.example.projetohttprequest.ui.theme.ProjetoHttpRequestTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,7 +23,24 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PostScreen()
+            AppNavigation()
+        }
+    }
+}
+
+@Composable
+fun AppNavigation(){
+    val navController = rememberNavController()
+    NavHost(
+        navController = navController,
+        startDestination = "posts"
+    ) {
+        composable ("posts"){
+            PostScreen(navController)
+        }
+        composable("post/{idPost}") { arguments ->
+            val idPost = arguments.arguments?.getString("idPost")?.toIntOrNull() ?: 0
+            SingePostScreen(id = idPost, navController)
         }
     }
 }
